@@ -22,7 +22,7 @@ See `repos/kaleido/cc/scopes/Plotly.h` for a reference example.
 Update the `LoadScope` function in `repos/kaleido/cc/scopes/Factory.h` so that an instance of the `SupervizScope` class is returned when the input string is `"superviz"`.
 
 ## `repos/kaleido/js/src/superviz/render.js`
-Next, add a new `render` JavaScript function to a new file at `repos/kaleido/js/src/superviz/render.js`.  The first argument to this function will be a JavaScript object that corresponds to the arguments to the `BaseScope.to_image` Python method: `figure`, `format`, `width`, `height`, and `scale`. The second through last argument will match the arguments constructed in the `BuildCallArguments` C++ method above.
+Next, add a new `render` JavaScript function to a new file at `repos/kaleido/js/src/superviz/render.js`.  The first argument to this function will be a JavaScript object that corresponds to the arguments to the `BaseScope.transform` Python method. For the Plotly scope these are `data`, `format`, `width`, `height`, and `scale`. The second through last argument will match the arguments constructed in the `BuildCallArguments` C++ method above.
 
 This function is responsible for returning a `Promise` that resolves to an object that includes the result of the image export attempt. The object should have the following properties
  
@@ -47,3 +47,5 @@ As support is added for additional language wrappers (other than Python), a new 
 
 # Future direction
 This scope architecture will surely evolve over time as support is added for additional libraries. Once we get experience with additional libraries, it may be possible for scopes to be specified entirely in JavaScript + Python, without requiring C++ changes.
+
+Additionally, we may want to extend this architecture to more naturally support non-image transform operations.
